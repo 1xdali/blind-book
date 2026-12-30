@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>blind-book · 把好书和盲区画成一张图</title>
+    <meta
+      name="description"
+      content="大力 @DaliFight 的手绘水彩一页纸书单：每本书一张宽屏图，把论点、盲区和收获画在同一页上。"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="blind-book" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand-block">
+        <p class="eyebrow">手绘读书笔记 · 一图读</p>
+        <div class="brand-row">
+          <h1 class="site-title">blind-book</h1>
+          <span class="count-badge" id="count-badge">— 册</span>
+        </div>
+        <p class="site-subtitle">把好书和盲区画成一张图 · 持续更新</p>
+      </div>
+      <a
+        class="follow-btn"
+        href="https://x.com/DaliFight"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="follow-kicker">在 X 上关注</span>
+        <span class="follow-handle">@DaliFight</span>
+      </a>
+    </header>
+
+    <section class="toolbar" aria-label="筛选与搜索">
+      <div class="filter-row" id="filter-row" role="tablist" aria-label="分类"></div>
+      <div class="tool-row">
+        <label class="search-field">
+          <span class="sr-only">搜索书名、作者、论点、摘句或收获</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="搜索书名、作者、论点、摘句或收获"
+            autocomplete="off"
+          />
+        </label>
+        <div class="sort-toggle" role="group" aria-label="排序">
+          <button type="button" class="sort-btn is-active" data-sort="latest">最新收录</button>
+          <button type="button" class="sort-btn" data-sort="number">按编号</button>
+        </div>
+      </div>
+      <p class="result-meta" id="result-meta"></p>
+    </section>
+
+    <main class="gallery" id="gallery" aria-live="polite"></main>
+    <p class="empty-state" id="empty-state" hidden>没有找到相符的书。换个关键词，或回到「全部」再看看。</p>
+
+    <footer class="site-footer">
+      <p>每张图都是一张可细读的宽屏手绘页。点开后可缩放、平移，并分享单册链接。</p>
+    </footer>
+
+    <div class="viewer" id="viewer" hidden>
+      <div class="viewer-shell">
+        <div class="viewer-top">
+          <button type="button" class="icon-btn" id="viewer-close" aria-label="关闭阅读器">关闭</button>
+          <div class="viewer-heading">
+            <span class="viewer-no" id="viewer-no">01</span>
+            <div>
+              <h2 id="viewer-title">书名</h2>
+              <p id="viewer-meta">作者 · 年份</p>
+            </div>
+          </div>
+          <div class="viewer-actions">
+            <button type="button" class="ghost-btn" id="zoom-out" aria-label="缩小">−</button>
+            <button type="button" class="ghost-btn" id="zoom-reset" aria-label="复位适配">适配</button>
+            <button type="button" class="ghost-btn" id="zoom-in" aria-label="放大">+</button>
+            <button type="button" class="ghost-btn" id="copy-link">复制链接</button>
+            <button type="button" class="ghost-btn" id="download-hd">下载高清图</button>
+            <button type="button" class="ghost-btn" id="toggle-drawer" aria-expanded="false">笔记</button>
+          </div>
+        </div>
+
+        <div class="viewer-body">
+          <div class="stage-wrap">
+            <button type="button" class="nav-btn nav-prev" id="viewer-prev" aria-label="上一册">‹</button>
+            <div class="canvas" id="canvas">
+              <div class="canvas-stage" id="canvas-stage">
+                <img id="full-image" alt="" draggable="false" />
+              </div>
+              <p class="canvas-hint" id="canvas-hint">滚轮或双指缩放 · 拖动平移 · 双击切换放大</p>
+            </div>
+            <button type="button" class="nav-btn nav-next" id="viewer-next" aria-label="下一册">›</button>
+          </div>
+
+          <aside class="drawer" id="drawer">
+            <div class="drawer-inner" id="drawer-inner"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
